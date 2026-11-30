@@ -21,8 +21,12 @@ export type FlashlightEffectOptions = VibrationEffectOptions & FlashlightFeedbac
 
 /** Compiled positional description owned by the book session. */
 export type HardwareEffect =
-  | (VibrationEffectOptions & { type: 'vibration' })
-  | (FlashlightEffectOptions & { type: 'flashlight' });
+  | VibrationEffectOptions & {
+    type: 'vibration';
+  }
+  | FlashlightEffectOptions & {
+    type: 'flashlight';
+  };
 
 export type HardwarePlayback = {
   play: () => void | Promise<void>;
