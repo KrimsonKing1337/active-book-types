@@ -5,9 +5,10 @@ import type {
   BookBackgroundEffect,
   BookComponentProps,
   BookRuntime,
+  HardwareEffect,
 } from '@active-book/types';
 
-// Existing hosts can still supply the current BookRuntime without implementing new hooks.
+// Hosts implement the runtime hooks and custom components consume their typed controllers.
 const audio: BookAudioController = {
   audio: null,
   play: () => undefined,
@@ -26,6 +27,11 @@ const book: BookRuntime = {
   },
   hooks: {
     useAudioController: () => audio,
+    useHardwareController: () => ({
+      play: () => undefined,
+      pause: () => {},
+      stop: () => {},
+    }),
     useBackground: () => () => {},
   },
 };
@@ -73,4 +79,21 @@ const oldBackgroundVideo: BookBackgroundEffect = {
     // @ts-expect-error The visual effect stores the autoplay mode at the top level.
     autoPlay: true,
   },
+};
+
+const flashlight: HardwareEffect = {
+  type: 'flashlight',
+  id: 'light',
+  lifetime: { type: 'range', range: [{ from: 1, to: 2 }] },
+  duration: 200,
+  autoPlay: 'onPageEnter',
+  withFrameShadow: true,
+};
+
+void book.hooks.useHardwareController(flashlight.id).play();
+
+const invalidFlashlight: HardwareEffect = {
+  ...flashlight,
+  // @ts-expect-error Hardware effects use the shared autoplay mode.
+  playOnLoad: true,
 };
