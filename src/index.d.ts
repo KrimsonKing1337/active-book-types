@@ -4,12 +4,14 @@ import type {
   CSSProperties,
 } from 'react';
 
+import type { HardwarePlayback } from './hardware-effects.js';
 import type { EffectAutoPlay } from './effect-lifetime.js';
 import type { JsonObject } from './visual-effects.js';
 import type { VisualRendererProps } from './visual-renderers.js';
 
 export type * from './effect-lifetime.js';
 export type * from './audio-effects.js';
+export type * from './hardware-effects.js';
 export type * from './visual-effects.js';
 export type * from './visual-renderers.js';
 export type * from './content.js';
@@ -82,6 +84,7 @@ type BookRuntimeComponents = {
 
 type BookRuntimeHooks = {
   useAudioController: (id: string) => BookAudioController;
+  useHardwareController: (id: string) => HardwarePlayback;
   useBackground: (effect: BookBackgroundEffect) => () => void;
 };
 
