@@ -4,7 +4,7 @@ export type PageRange = {
   to: number;
 };
 
-/** Use a stable page ID in authored data and a 1-based position for playback. */
+/** Internal scope contract. Book compilation supplies 1-based positions. */
 export type EffectLifetime<Page extends string | number = number> =
   | {
       type: 'page';

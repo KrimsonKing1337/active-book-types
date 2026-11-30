@@ -2,7 +2,7 @@ import type { EffectAutoPlay, EffectLifetime } from './effect-lifetime.js';
 
 export type AudioCategory = 'bg' | 'music' | 'sfx';
 
-/** Serializable audio description. Compiled books resolve page IDs to positions. */
+/** Serializable audio description consumed by the audio controller. */
 export type AudioEffect<Page extends string | number = string> = {
   id: string;
   src: string;

@@ -12,6 +12,7 @@ import type { VisualRendererProps } from './visual-renderers.js';
 export type * from './effect-lifetime.js';
 export type * from './audio-effects.js';
 export type * from './hardware-effects.js';
+export type * from './authored-effects.js';
 export type * from './visual-effects.js';
 export type * from './visual-renderers.js';
 export type * from './content.js';
