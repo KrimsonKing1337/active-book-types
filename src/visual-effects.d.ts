@@ -1,4 +1,4 @@
-import type { EffectLifetime } from './effect-lifetime.js';
+import type { EffectAutoPlay, EffectLifetime } from './effect-lifetime.js';
 
 /** Serializable parameters. Finite numbers and definition-specific values require runtime validation. */
 export type JsonValue =
@@ -106,6 +106,8 @@ export type VisualEffectInstance<Params extends JsonObject = JsonObject> = {
   id: string;
   definitionId: string;
   params: Params;
+  /** When playback starts in the reader. Defaults to 'never'. */
+  autoPlay?: EffectAutoPlay;
   placement: VisualPlacement;
   visibility?: VisualVisibility;
   depth: VisualDepth;

@@ -8,7 +8,7 @@ import { smoke } from './fixtures.js';
 
 type Assert<Condition extends true> = Condition;
 
-type InstanceKeys = 'id' | 'definitionId' | 'params' | 'placement' | 'visibility' | 'depth';
+type InstanceKeys = 'id' | 'definitionId' | 'autoPlay' | 'params' | 'placement' | 'visibility' | 'depth';
 type ActualKeys = keyof VisualEffectInstance;
 
 type NoExtraFields = Assert<ActualKeys extends InstanceKeys ? true : false>;
