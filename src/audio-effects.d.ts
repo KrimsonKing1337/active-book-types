@@ -1,4 +1,4 @@
-import type { EffectLifetime } from './effect-lifetime.js';
+import type { EffectAutoPlay, EffectLifetime } from './effect-lifetime.js';
 
 export type AudioCategory = 'bg' | 'music' | 'sfx';
 
@@ -11,7 +11,8 @@ export type AudioEffect<Page extends string | number = string> = {
   /** Relative volume from 0 to 200 percent. Defaults to 100. */
   relativeVolume?: number;
   loop?: boolean;
-  playOnLoad?: boolean;
+  /** Defaults to 'never'. */
+  autoPlay?: EffectAutoPlay;
   delay?: number;
   stopBy?: number;
   fadeIn?: boolean;
