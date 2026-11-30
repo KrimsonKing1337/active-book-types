@@ -14,7 +14,7 @@ ID уникален во всей книге. По нему эффект дос�
 | `type` | Категория микшера `bg`, `music` или `sfx`. По умолчанию `sfx` |
 | `relativeVolume` | Относительная громкость от 0 до 200%. По умолчанию 100% |
 | `loop` | Повтор воспроизведения. По умолчанию `false` |
-| `playOnLoad` | Один автоматический запуск на активацию. По умолчанию `false` |
+| `autoPlay` | `never` (по умолчанию), `onRangeEnter` при входе в область действия, `onPageEnter` при каждом раскрытии активной страницы |
 | `delay` | Задержка автозапуска от начала активации, в миллисекундах. По умолчанию 0 |
 | `stopBy` | Момент начала автоматической остановки от начала активации, в миллисекундах. По умолчанию 0, дедлайн отключён |
 | `fadeIn` | Плавное появление при автозапуске. По умолчанию `false` |
@@ -36,7 +36,7 @@ Builder убирает его из описания при компиляции.
       "id": "door",
       "src": "assets/door.wav",
       "lifetime": { "type": "page", "page": "entrance" },
-      "playOnLoad": true,
+      "autoPlay": "onRangeEnter",
       "relativeVolume": 150
     },
     {
@@ -45,7 +45,7 @@ Builder убирает его из описания при компиляции.
       "lifetime": { "type": "range", "range": [{ "from": 2, "to": 4 }, { "from": 8, "to": 9 }] },
       "type": "bg",
       "loop": true,
-      "playOnLoad": true,
+      "autoPlay": "onPageEnter",
       "fadeIn": true,
       "fadeOut": true
     }

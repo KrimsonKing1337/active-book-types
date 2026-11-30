@@ -14,3 +14,6 @@ export type EffectLifetime<Page extends string | number = number> =
       type: 'range';
       range: readonly PageRange[];
     };
+
+/** When an effect starts automatically within its lifetime. */
+export type EffectAutoPlay = 'never' | 'onRangeEnter' | 'onPageEnter';
