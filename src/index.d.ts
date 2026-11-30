@@ -4,6 +4,7 @@ import type {
   CSSProperties,
 } from 'react';
 
+import type { EffectAutoPlay } from './effect-lifetime.js';
 import type { JsonObject } from './visual-effects.js';
 import type { VisualRendererProps } from './visual-renderers.js';
 
@@ -45,7 +46,6 @@ export type BookBackgroundEffectVideo = {
   src: string;
   style?: CSSProperties;
   loop?: boolean;
-  autoPlay?: boolean;
   muted?: boolean;
   relativeVolume?: number;
 };
@@ -63,6 +63,7 @@ export type BookBackgroundEffectKind =
   | 'component';
 
 export type BookBackgroundEffect = {
+  autoPlay?: EffectAutoPlay;
   id: string;
   kind: BookBackgroundEffectKind;
   style?: CSSProperties;

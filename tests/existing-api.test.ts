@@ -44,6 +44,7 @@ const image: BookBackgroundEffect = {
 const video: BookBackgroundEffect = {
   id: 'background-video',
   kind: 'video',
+  autoPlay: 'onRangeEnter',
   video: {
     id: 'video-1',
     src: 'assets/rain.webm',
@@ -62,4 +63,14 @@ const component: BookBackgroundEffect = {
   kind: 'component',
   // @ts-expect-error Visual implementations belong to definitions, not hook parameters.
   Component: element,
+};
+
+const oldBackgroundVideo: BookBackgroundEffect = {
+  ...video,
+  video: {
+    id: 'video-1',
+    src: 'assets/rain.webm',
+    // @ts-expect-error The visual effect stores the autoplay mode at the top level.
+    autoPlay: true,
+  },
 };

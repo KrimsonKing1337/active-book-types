@@ -46,7 +46,8 @@ const rendererProps: VisualRendererProps<SmokeParams> = {
   ref: playbackRef,
 };
 
-const staticProps: VisualRendererProps<SmokeParams> = {
+// @ts-expect-error The host supplies a playback ref to every custom renderer.
+const missingPlaybackRef: VisualRendererProps<SmokeParams> = {
   id: smoke.id,
   params: smoke.params,
   regions,
@@ -86,7 +87,7 @@ const mismatchedDefinition: VisualEffectDefinition<SmokeParams> = {
 declare const native: BookVisualRendererProps<SmokeParams>;
 const nativeParams: SmokeParams = native.params;
 const nativeMode: 'editor' | 'reader' = native.book.mode;
-const nativeRef: Ref<VisualPlayback> | undefined = native.ref;
+const nativeRef: Ref<VisualPlayback> = native.ref;
 // @ts-expect-error Native visual parameters are JSON; callback resources stay in the renderer.
 const badNativeParams: SmokeParams = { callback: () => {} };
 

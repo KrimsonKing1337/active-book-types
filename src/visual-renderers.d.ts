@@ -1,8 +1,8 @@
-import type { ComponentType, Ref } from 'react';
+import type { ComponentType } from 'react';
 
 import type { JsonObject, VisualRegion } from './visual-effects.js';
 
-/** Optional renderer capability; play resumes, pause preserves position, stop resets it. */
+/** Play resumes, pause preserves position, and stop cancels pending work and resets playback. */
 export type VisualPlayback = {
   play: () => void | Promise<void>;
   pause: () => void;
@@ -16,8 +16,8 @@ export type VisualRendererProps<Params extends JsonObject = JsonObject> = {
   id: string;
   params: Params;
   regions: VisualRegionElements;
-  /** React 19 ref prop. Static renderers do not have to expose playback. */
-  ref?: Ref<VisualPlayback>;
+  /** React 19 ref supplied by the host. Custom renderers must expose all three methods. */
+  ref: ((playback: VisualPlayback | null) => void) | { current: VisualPlayback | null } | null;
 };
 
 /** Runtime definition; Renderer and its resources are not serialized with instances. */
