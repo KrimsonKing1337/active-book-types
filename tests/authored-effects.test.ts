@@ -1,8 +1,17 @@
-import type { AuthoredEffect } from '@active-book/types';
+import type { AuthoredEffect, EffectFolder } from '@active-book/types';
+
+const folder: EffectFolder = {
+  id: 'a175036d-3086-4ab9-8caa-e9969303aa78',
+  name: 'Weather',
+};
+
+// @ts-expect-error Folder UUIDs are stable once the folder exists.
+folder.id = 'replacement';
 
 const effect: AuthoredEffect = {
   id: '296b1f94-8273-4bf8-b950-432767a0797a',
   name: 'Sound',
+  folderId: folder.id,
   kind: 'audio',
   pageIds: ['chapter'],
   options: { autoPlay: 'onRangeEnter' },
