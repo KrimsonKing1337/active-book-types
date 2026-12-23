@@ -10,6 +10,10 @@ const marks: BookTextMark[] = [
   { type: 'bold' },
   { type: 'underline' },
   {
+    type: 'textStyle',
+    attrs: { overrides: { color: '#12467A', fontSize: 24, fontFamily: 'serif' } },
+  },
+  {
     type: 'link',
     attrs: {
       href: 'https://example.com',
@@ -47,7 +51,19 @@ const invalidMark: BookTextMark = {
   type: 'textAction',
 };
 
-void [document, invalidHeading, obsolete, invalidMark];
+const invalidStyle: BookTextMark = {
+  type: 'textStyle',
+  // @ts-expect-error CSS declarations outside the inline style contract are invalid.
+  attrs: { overrides: { margin: '4px' } },
+};
+
+const invalidFont: BookTextMark = {
+  type: 'textStyle',
+  // @ts-expect-error Only the font choices supplied by the editor can be saved.
+  attrs: { overrides: { fontFamily: 'Comic Sans MS' } },
+};
+
+void [document, invalidHeading, obsolete, invalidMark, invalidStyle, invalidFont];
 
 const carousel: BookCarouselNode = {
   type: 'carousel',
