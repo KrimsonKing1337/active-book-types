@@ -70,6 +70,8 @@ export const CustomTitle = ({ book }: BookComponentProps) => {
 | `src/content.d.ts` | Поддерживаемая структура документа, текст и узлы содержимого |
 | `src/media.d.ts` | Изображения и видео с путями к ресурсам проекта |
 | `src/dialog.d.ts` | Контракты отображения медиа в диалогах |
+| `src/authored-effects.d.ts` | Авторские эффекты, области действия по ID страниц и папки каталога |
+| `src/audio-effects.d.ts` | Описания звука для контроллера и параметры микшера |
 | `src/visual-effects.d.ts` | JSON-описания эффектов, размещение, маски, слои и время жизни |
 | `src/visual-renderers.d.ts` | React-renderer, доступные DOM-регионы, необязательный playback API |
 
@@ -96,6 +98,7 @@ export const CustomTitle = ({ book }: BookComponentProps) => {
 
 ### Декларативное аудио
 
-`AudioEffect` описывает звук в книге. Общий тип `EffectLifetime` используется также
-визуальными эффектами. В авторском аудио срок действия на одной странице задан
-стабильным ID, а после сборки — её позицией в книге. [Описание полей и примеры](docs/audio-effects.md)
+В проекте `AuthoredAudioEffect` входит в общую коллекцию `book.effects`.
+Область действия хранится как набор стабильных `pageIds`. Builder преобразует
+её в позиционные интервалы `lifetime` для `AudioEffect<number>` в собранном Reader.
+[Авторский контракт](docs/authored-effects.md) и [параметры аудио](docs/audio-effects.md).
