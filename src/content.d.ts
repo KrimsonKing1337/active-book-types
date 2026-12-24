@@ -56,12 +56,20 @@ export type BookHardBreakNode = {
 
 export type BookInlineNode = BookTextNode | BookHardBreakNode;
 
+export type BookTextAlignment = 'left' | 'center' | 'right' | 'justify';
+
+export type BookTextBlockAttrs = {
+  /** Omit or pass null to use the reader's default alignment. */
+  textAlign?: BookTextAlignment | null;
+};
+
 export type BookParagraphNode = {
   type: 'paragraph';
+  attrs?: BookTextBlockAttrs;
   content?: BookInlineNode[];
 };
 
-export type BookHeadingNodeAttrs = {
+export type BookHeadingNodeAttrs = BookTextBlockAttrs & {
   level: 1 | 2;
 };
 
@@ -70,6 +78,30 @@ export type BookHeadingNode = {
   attrs: BookHeadingNodeAttrs;
   content?: BookInlineNode[];
 };
+
+export type BookListItemBlockNode = BookParagraphNode | BookHeadingNode | BookListNode;
+
+/** TipTap requires a paragraph at the beginning of each list item. */
+export type BookListItemNode = {
+  type: 'listItem';
+  content: [BookParagraphNode, ...BookListItemBlockNode[]];
+};
+
+export type BookBulletListNode = {
+  type: 'bulletList';
+  content: [BookListItemNode, ...BookListItemNode[]];
+};
+
+export type BookOrderedListNode = {
+  type: 'orderedList';
+  attrs?: {
+    start?: number;
+    type?: '1' | 'a' | 'A' | 'i' | 'I' | null;
+  };
+  content: [BookListItemNode, ...BookListItemNode[]];
+};
+
+export type BookListNode = BookBulletListNode | BookOrderedListNode;
 
 export type BookComponentNode = {
   type: 'coreComponent';
@@ -83,6 +115,7 @@ export type BookComponentNode = {
 export type BookSlideBlockNode =
   | BookParagraphNode
   | BookHeadingNode
+  | BookListNode
   | BookComponentNode
   | BookImageNode
   | BookVideoNode;
@@ -98,7 +131,7 @@ export type BookCarouselNode = {
 };
 
 export type BookBlockNode = BookSlideBlockNode | BookCarouselNode;
-export type BookContentNode = BookBlockNode | BookInlineNode | BookCarouselSlideNode;
+export type BookContentNode = BookBlockNode | BookInlineNode | BookCarouselSlideNode | BookListItemNode;
 
 export type BookContentDocument = {
   type: 'doc';
