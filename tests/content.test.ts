@@ -3,6 +3,7 @@ import type {
   BookContentNode,
   BookCarouselNode,
   BookCarouselSlideNode,
+  BookListItemNode,
   BookTextMark,
 } from '@active-book/types';
 
@@ -72,6 +73,17 @@ const carousel: BookCarouselNode = {
     content: [
       { type: 'paragraph', content: [{ type: 'text', text: 'Slide', marks }] },
       { type: 'heading', attrs: { level: 2 } },
+      {
+        type: 'orderedList',
+        attrs: { start: 3 },
+        content: [{
+          type: 'listItem',
+          content: [
+            { type: 'paragraph', attrs: { textAlign: 'justify' }, content: [{ type: 'text', text: 'Item', marks }] },
+            { type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph' }] }] },
+          ],
+        }],
+      },
       { type: 'coreComponent', attrs: { name: 'Badge', package: 'fixture-parts' } },
     ],
   }],
@@ -89,4 +101,19 @@ const slideAtRoot: BookContentDocument = {
   content: [carousel.content[0]],
 };
 
-void [carousel, invalidSlide, slideAtRoot];
+const invalidListItem: BookListItemNode = {
+  type: 'listItem',
+  // @ts-expect-error List items cannot contain core components.
+  content: [
+    { type: 'paragraph' },
+    { type: 'coreComponent', attrs: { name: 'Badge' } },
+  ],
+};
+
+const invalidAlignment: BookContentNode = {
+  type: 'paragraph',
+  // @ts-expect-error Alignment uses the four supported directions.
+  attrs: { textAlign: 'inherit' },
+};
+
+void [carousel, invalidSlide, slideAtRoot, invalidListItem, invalidAlignment];
