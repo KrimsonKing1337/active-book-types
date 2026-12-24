@@ -103,8 +103,9 @@ const slideAtRoot: BookContentDocument = {
 
 const invalidListItem: BookListItemNode = {
   type: 'listItem',
-  content: [{ type: 'paragraph' },
-    // @ts-expect-error List items cannot contain core components.
+  // @ts-expect-error List items cannot contain core components.
+  content: [
+    { type: 'paragraph' },
     { type: 'coreComponent', attrs: { name: 'Badge' } },
   ],
 };
