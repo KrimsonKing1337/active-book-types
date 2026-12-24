@@ -5,6 +5,7 @@ import type {
   BookCarouselSlideNode,
   BookListItemNode,
   BookTextMark,
+  BookTextPreset,
 } from '@active-book/types';
 
 const marks: BookTextMark[] = [
@@ -12,7 +13,7 @@ const marks: BookTextMark[] = [
   { type: 'underline' },
   {
     type: 'textStyle',
-    attrs: { overrides: { color: '#12467A', fontSize: 24, fontFamily: 'serif' } },
+    attrs: { presetId: null, overrides: { color: '#12467A', fontSize: 24, fontFamily: 'serif' } },
   },
   {
     type: 'link',
@@ -23,6 +24,27 @@ const marks: BookTextMark[] = [
     },
   },
 ];
+
+const preset: BookTextPreset = {
+  id: 'builtin.action',
+  name: 'Trigger',
+  style: { weight: 700, underline: true },
+};
+
+const presetMark: BookTextMark = {
+  type: 'textStyle',
+  attrs: { presetId: preset.id, overrides: { weight: 400, underline: null } },
+};
+
+void presetMark;
+
+const withoutReference: BookTextMark = {
+  type: 'textStyle',
+  // @ts-expect-error Local-only styles explicitly use presetId: null.
+  attrs: { overrides: { weight: 400 } },
+};
+
+void withoutReference;
 
 const document: BookContentDocument = {
   type: 'doc',
@@ -55,13 +77,13 @@ const invalidMark: BookTextMark = {
 const invalidStyle: BookTextMark = {
   type: 'textStyle',
   // @ts-expect-error CSS declarations outside the inline style contract are invalid.
-  attrs: { overrides: { margin: '4px' } },
+  attrs: { presetId: null, overrides: { margin: '4px' } },
 };
 
 const invalidFont: BookTextMark = {
   type: 'textStyle',
   // @ts-expect-error Only the font choices supplied by the editor can be saved.
-  attrs: { overrides: { fontFamily: 'Comic Sans MS' } },
+  attrs: { presetId: null, overrides: { fontFamily: 'Comic Sans MS' } },
 };
 
 void [document, invalidHeading, obsolete, invalidMark, invalidStyle, invalidFont];
