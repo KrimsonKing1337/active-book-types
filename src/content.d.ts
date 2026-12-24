@@ -15,6 +15,19 @@ export type BookTextMarkDefaultTypes =
   | 'underline'
   | 'code';
 
+export type BookTextFont = 'roboto' | 'serif' | 'monospace';
+
+/** Local overrides for an inline text run. Omitted values inherit from the surrounding text. */
+export type BookTextStyle = {
+  /** Opaque #RRGGBB color. */
+  color?: string;
+  /** Opaque #RRGGBB color. */
+  backgroundColor?: string;
+  /** Integer CSS pixels at the reader's default text scale, from 8 to 96. */
+  fontSize?: number;
+  fontFamily?: BookTextFont;
+};
+
 export type BookTextMark =
   | {
     type: BookTextMarkDefaultTypes;
@@ -22,6 +35,12 @@ export type BookTextMark =
   | {
     type: 'link';
     attrs: BookLinkAttributes;
+  }
+  | {
+    type: 'textStyle';
+    attrs: {
+      overrides: BookTextStyle;
+    };
   };
 
 export type BookTextNode = {
