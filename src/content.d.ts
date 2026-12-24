@@ -17,7 +17,7 @@ export type BookTextMarkDefaultTypes =
 
 export type BookTextFont = 'roboto' | 'serif' | 'monospace';
 
-/** Local overrides for an inline text run. Omitted values inherit from the surrounding text. */
+/** Supported presentation properties for text runs and book presets. */
 export type BookTextStyle = {
   /** Opaque #RRGGBB color. */
   color?: string;
@@ -26,6 +26,28 @@ export type BookTextStyle = {
   /** Integer CSS pixels at the reader's default text scale, from 8 to 96. */
   fontSize?: number;
   fontFamily?: BookTextFont;
+  weight?: 400 | 600 | 700;
+  underline?: boolean;
+  /** Finite opacity greater than zero and at most one. */
+  opacity?: number;
+  motion?: 'none' | 'nudge';
+};
+
+/** Omit a key to inherit the preset. Null clears that key back to the base style. */
+export type BookTextStyleOverrides = {
+  [Key in keyof BookTextStyle]: BookTextStyle[Key] | null;
+};
+
+export type BookTextStyleAttributes = {
+  presetId: string | null;
+  overrides: BookTextStyleOverrides;
+};
+
+/** Stored definition, including a snapshot when created from an Editor builtin. */
+export type BookTextPreset = {
+  id: string;
+  name: string;
+  style: BookTextStyle;
 };
 
 export type BookTextMark =
@@ -38,9 +60,7 @@ export type BookTextMark =
   }
   | {
     type: 'textStyle';
-    attrs: {
-      overrides: BookTextStyle;
-    };
+    attrs: BookTextStyleAttributes;
   };
 
 export type BookTextNode = {
