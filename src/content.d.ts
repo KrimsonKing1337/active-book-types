@@ -50,6 +50,18 @@ export type BookTextPreset = {
   style: BookTextStyle;
 };
 
+export type BookTextActionAttributes = {
+  /** One contiguous interactive phrase, including runs split by formatting. Unique within the page. */
+  id: string;
+  type: 'openWindow';
+  windowId: string;
+};
+
+export type BookTextActionMark = {
+  type: 'textAction';
+  attrs: BookTextActionAttributes;
+};
+
 export type BookTextMark =
   | {
     type: BookTextMarkDefaultTypes;
@@ -61,7 +73,8 @@ export type BookTextMark =
   | {
     type: 'textStyle';
     attrs: BookTextStyleAttributes;
-  };
+  }
+  | BookTextActionMark;
 
 export type BookTextNode = {
   type: 'text';
@@ -99,7 +112,8 @@ export type BookHeadingNode = {
   content?: BookInlineNode[];
 };
 
-export type BookListItemBlockNode = BookParagraphNode | BookHeadingNode | BookListNode;
+export type BookTextBlockNode = BookParagraphNode | BookHeadingNode | BookListNode;
+export type BookListItemBlockNode = BookTextBlockNode;
 
 /** TipTap requires a paragraph at the beginning of each list item. */
 export type BookListItemNode = {
@@ -153,8 +167,19 @@ export type BookCarouselNode = {
 export type BookBlockNode = BookSlideBlockNode | BookCarouselNode;
 export type BookContentNode = BookBlockNode | BookInlineNode | BookCarouselSlideNode | BookListItemNode;
 
+/** A page-local definition. Only text blocks and lists are allowed, without textAction marks. */
+export type BookStoryWindowNode = {
+  type: 'storyWindow';
+  attrs: {
+    id: string;
+    title: string;
+  };
+  content: [BookTextBlockNode, ...BookTextBlockNode[]];
+};
+
 export type BookContentDocument = {
   type: 'doc';
   attrs?: Record<string, unknown>;
-  content: BookBlockNode[];
+  /** The visible page blocks are followed by zero or more window definitions. */
+  content: (BookBlockNode | BookStoryWindowNode)[];
 };
