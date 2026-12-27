@@ -168,4 +168,11 @@ const mediaWindow: BookStoryWindowNode = {
   ],
 };
 
-void [carousel, invalidSlide, slideAtRoot, invalidListItem, invalidAlignment, mediaWindow];
+void [
+  carousel,
+  invalidSlide,
+  slideAtRoot,
+  invalidListItem,
+  invalidAlignment,
+  mediaWindow,
+];
