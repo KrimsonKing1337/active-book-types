@@ -55,6 +55,20 @@ const document: BookContentDocument = {
       content: [{ type: 'text', text: 'Title', marks }],
     },
     { type: 'paragraph' },
+    {
+      type: 'paragraph',
+      content: [
+        {
+          type: 'text',
+          text: 'Open the note',
+          marks: [
+            presetMark,
+            { type: 'textAction', attrs: { id: 'open-note', type: 'openWindow', windowId: 'note' } },
+          ],
+        },
+      ],
+    },
+    { type: 'storyWindow', attrs: { id: 'note', title: 'Note' }, content: [{ type: 'paragraph' }] },
   ],
 };
 
@@ -70,8 +84,9 @@ const obsolete: BookContentNode = {
 };
 
 const invalidMark: BookTextMark = {
-  // @ts-expect-error Unsupported marks must be diagnosed rather than discarded.
   type: 'textAction',
+  // @ts-expect-error The only supported action requires a window ID and a phrase ID.
+  attrs: { type: 'openWindow' },
 };
 
 const invalidStyle: BookTextMark = {
