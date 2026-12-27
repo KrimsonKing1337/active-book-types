@@ -167,14 +167,16 @@ export type BookCarouselNode = {
 export type BookBlockNode = BookSlideBlockNode | BookCarouselNode;
 export type BookContentNode = BookBlockNode | BookInlineNode | BookCarouselSlideNode | BookListItemNode;
 
-/** A page-local definition. Only text blocks and lists are allowed, without textAction marks. */
+export type BookStoryWindowBlockNode = BookTextBlockNode | BookImageNode | BookVideoNode | BookCarouselNode;
+
+/** A page-local definition. Its blocks and slides cannot contain text actions or custom components. */
 export type BookStoryWindowNode = {
   type: 'storyWindow';
   attrs: {
     id: string;
     title: string;
   };
-  content: [BookTextBlockNode, ...BookTextBlockNode[]];
+  content: [BookStoryWindowBlockNode, ...BookStoryWindowBlockNode[]];
 };
 
 export type BookContentDocument = {

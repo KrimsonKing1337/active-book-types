@@ -4,6 +4,7 @@ import type {
   BookCarouselNode,
   BookCarouselSlideNode,
   BookListItemNode,
+  BookStoryWindowNode,
   BookTextMark,
   BookTextPreset,
 } from '@active-book/types';
@@ -153,4 +154,18 @@ const invalidAlignment: BookContentNode = {
   attrs: { textAlign: 'inherit' },
 };
 
-void [carousel, invalidSlide, slideAtRoot, invalidListItem, invalidAlignment];
+const mediaWindow: BookStoryWindowNode = {
+  type: 'storyWindow',
+  attrs: { id: 'media', title: 'Media' },
+  content: [
+    { type: 'paragraph' },
+    { type: 'image', attrs: { src: 'assets/picture.png' } },
+    { type: 'video', attrs: { src: 'assets/clip.webm', poster: 'assets/poster.png' } },
+    {
+      type: 'carousel',
+      content: [{ type: 'carouselSlide', content: [{ type: 'paragraph' }] }],
+    },
+  ],
+};
+
+void [carousel, invalidSlide, slideAtRoot, invalidListItem, invalidAlignment, mediaWindow];
