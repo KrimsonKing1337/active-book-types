@@ -50,12 +50,26 @@ export type BookTextPreset = {
   style: BookTextStyle;
 };
 
-export type BookTextActionAttributes = {
+type BookTextActionIdentity = {
   /** One contiguous interactive phrase, including runs split by formatting. Unique within the page. */
   id: string;
+};
+
+export type BookOpenWindowTextAction = BookTextActionIdentity & {
   type: 'openWindow';
   windowId: string;
 };
+
+export type BookAudioCommand = 'play' | 'pause' | 'stop';
+
+export type BookAudioTextAction = BookTextActionIdentity & {
+  type: 'audio';
+  /** ID of an audio effect from book.effects assigned to this page. */
+  effectId: string;
+  command: BookAudioCommand;
+};
+
+export type BookTextActionAttributes = BookOpenWindowTextAction | BookAudioTextAction;
 
 export type BookTextActionMark = {
   type: 'textAction';
