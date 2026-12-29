@@ -185,8 +185,8 @@ export type BookSegmentAttributes = {
   label: string;
   /** At most one segment on a page can be initial. */
   isInitial?: boolean;
-  /** ID of a manual audio effect assigned to this page. */
-  audioEffectId?: string;
+  /** Unique IDs of manually played catalog effects assigned to this page. */
+  effectIds?: string[];
 };
 
 /** Segments appear only at the root of a page and contain text blocks. */

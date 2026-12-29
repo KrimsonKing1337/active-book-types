@@ -11,6 +11,7 @@ const segment: BookSegmentNode = {
     id: 'clearing',
     label: 'Лесная поляна',
     isInitial: true,
+    effectIds: ['ambience', 'lighting'],
   },
   content: [{ type: 'paragraph' }],
 };
@@ -34,6 +35,10 @@ void slide;
 const windowBlock: BookStoryWindowBlockNode = segment;
 void windowBlock;
 
-// @ts-expect-error Omit an absent audio reference.
-const nullEffect: BookSegmentNode = { ...segment, attrs: { id: 'clearing', label: 'Поляна', audioEffectId: null } };
+// @ts-expect-error Omit absent effect references.
+const nullEffect: BookSegmentNode = { ...segment, attrs: { ...segment.attrs, effectIds: null } };
 void nullEffect;
+
+// @ts-expect-error Effect references are arrays even when there is only one effect.
+const scalarEffect: BookSegmentNode = { ...segment, attrs: { ...segment.attrs, effectIds: 'ambience' } };
+void scalarEffect;
