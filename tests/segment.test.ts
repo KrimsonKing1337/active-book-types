@@ -1,0 +1,39 @@
+import type {
+  BookCarouselSlideNode,
+  BookContentDocument,
+  BookSegmentNode,
+  BookStoryWindowBlockNode,
+} from '@active-book/types';
+
+const segment: BookSegmentNode = {
+  type: 'segment',
+  attrs: {
+    id: 'clearing',
+    label: 'Лесная поляна',
+    isInitial: true,
+  },
+  content: [{ type: 'paragraph' }],
+};
+
+const document: BookContentDocument = { type: 'doc', content: [segment] };
+void document;
+
+// @ts-expect-error Segments require at least one text block.
+const empty: BookSegmentNode = { ...segment, content: [] };
+void empty;
+
+// @ts-expect-error A segment cannot contain another segment.
+const nested: BookSegmentNode = { ...segment, content: [segment] };
+void nested;
+
+// @ts-expect-error Slide content cannot contain segments.
+const slide: BookCarouselSlideNode = { type: 'carouselSlide', content: [segment] };
+void slide;
+
+// @ts-expect-error Windows cannot contain segments.
+const windowBlock: BookStoryWindowBlockNode = segment;
+void windowBlock;
+
+// @ts-expect-error Omit an absent audio reference.
+const nullEffect: BookSegmentNode = { ...segment, attrs: { id: 'clearing', label: 'Поляна', audioEffectId: null } };
+void nullEffect;

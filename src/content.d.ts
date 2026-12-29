@@ -178,7 +178,25 @@ export type BookCarouselNode = {
   content: BookCarouselSlideNode[];
 };
 
-export type BookBlockNode = BookSlideBlockNode | BookCarouselNode;
+export type BookSegmentAttributes = {
+  /** Stable ID unique on the page. */
+  id: string;
+  /** Visible label and accessible name of the selection button. */
+  label: string;
+  /** At most one segment on a page can be initial. */
+  isInitial?: boolean;
+  /** ID of a manual audio effect assigned to this page. */
+  audioEffectId?: string;
+};
+
+/** Segments appear only at the root of a page and contain text blocks. */
+export type BookSegmentNode = {
+  type: 'segment';
+  attrs: BookSegmentAttributes;
+  content: [BookTextBlockNode, ...BookTextBlockNode[]];
+};
+
+export type BookBlockNode = BookSlideBlockNode | BookCarouselNode | BookSegmentNode;
 export type BookContentNode = BookBlockNode | BookInlineNode | BookCarouselSlideNode | BookListItemNode;
 
 export type BookStoryWindowBlockNode = BookTextBlockNode | BookImageNode | BookVideoNode | BookCarouselNode;
