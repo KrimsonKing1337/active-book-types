@@ -13,13 +13,28 @@ const segment: BookSegmentNode = {
     isInitial: true,
     effectIds: ['ambience', 'lighting'],
   },
-  content: [{ type: 'paragraph' }],
+  content: [
+    { type: 'paragraph' },
+    { type: 'heading', attrs: { level: 2 } },
+    { type: 'image', attrs: { src: 'assets/image.svg' } },
+    { type: 'video', attrs: { src: 'assets/movie.webm' } },
+    { type: 'coreComponent', attrs: { name: 'Badge', package: 'fixture-parts' } },
+    {
+      type: 'carousel',
+      content: [
+        {
+          type: 'carouselSlide',
+          content: [{ type: 'image', attrs: { src: 'assets/slide.svg' } }],
+        },
+      ],
+    },
+  ],
 };
 
 const document: BookContentDocument = { type: 'doc', content: [segment] };
 void document;
 
-// @ts-expect-error Segments require at least one text block.
+// @ts-expect-error Segments require at least one narrative block.
 const empty: BookSegmentNode = { ...segment, content: [] };
 void empty;
 

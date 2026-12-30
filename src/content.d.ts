@@ -189,14 +189,16 @@ export type BookSegmentAttributes = {
   effectIds?: string[];
 };
 
-/** Segments appear only at the root of a page and contain text blocks. */
+type BookNarrativeBlockNode = BookSlideBlockNode | BookCarouselNode;
+
+/** Segments appear only at the root and contain the same ordinary blocks as the page. */
 export type BookSegmentNode = {
   type: 'segment';
   attrs: BookSegmentAttributes;
-  content: [BookTextBlockNode, ...BookTextBlockNode[]];
+  content: [BookNarrativeBlockNode, ...BookNarrativeBlockNode[]];
 };
 
-export type BookBlockNode = BookSlideBlockNode | BookCarouselNode | BookSegmentNode;
+export type BookBlockNode = BookNarrativeBlockNode | BookSegmentNode;
 export type BookContentNode = BookBlockNode | BookInlineNode | BookCarouselSlideNode | BookListItemNode;
 
 export type BookStoryWindowBlockNode = BookTextBlockNode | BookImageNode | BookVideoNode | BookCarouselNode;
