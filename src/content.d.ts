@@ -181,8 +181,10 @@ export type BookCarouselNode = {
 export type BookSegmentAttributes = {
   /** Stable ID unique on the page. */
   id: string;
-  /** Visible label and accessible name of the selection button. */
+  /** Author's title and accessible name of the selection button. */
   label: string;
+  /** Show the segment title in Reader. Defaults to false. */
+  showLabel?: boolean;
   /** At most one segment on a page can be initial. */
   isInitial?: boolean;
   /** Unique IDs of manually played catalog effects assigned to this page. */
