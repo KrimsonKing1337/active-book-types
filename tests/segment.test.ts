@@ -10,6 +10,7 @@ const segment: BookSegmentNode = {
   attrs: {
     id: 'clearing',
     label: 'Лесная поляна',
+    showLabel: true,
     isInitial: true,
     effectIds: ['ambience', 'lighting'],
   },
